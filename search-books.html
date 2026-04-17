@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Search Books — SmartLib</title>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/search.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><span class="brand-icon">⬡</span><span class="brand-name">SmartLib</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="search-books.html" class="active">Search Books</a></li>
+      <li><a href="reserve-book.html">Reserve</a></li>
+      <li><a href="catalog.html">Catalog</a></li>
+      <li><a href="admin.html" class="nav-admin">Admin</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </nav>
+
+  <main class="search-page">
+    <!-- Page Header -->
+    <div class="page-header">
+      <p class="section-tag">Find your book</p>
+      <h1 class="section-title" style="margin-bottom:0">Search the Library</h1>
+      <p style="color:var(--text2); margin-top:10px;">Search by title, author, subject, or ISBN. Find shelf location instantly.</p>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-box-wrap">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search by title, author, subject, ISBN…" autocomplete="off"/>
+        <button class="search-clear" id="clearBtn" onclick="clearSearch()">✕</button>
+      </div>
+      <!-- Filters -->
+      <div class="filter-row">
+        <label class="filter-label">Filter by:</label>
+        <select id="domainFilter" onchange="applyFilters()">
+          <option value="all">All Subjects</option>
+          <option value="mathematics">Mathematics</option>
+          <option value="physics">Physics</option>
+          <option value="chemistry">Chemistry</option>
+          <option value="cs">Computer Science</option>
+          <option value="electronics">Electronics</option>
+          <option value="electrical">Electrical</option>
+          <option value="mechanical">Mechanical</option>
+          <option value="civil">Civil</option>
+          <option value="drawing">Engineering Drawing</option>
+          <option value="environmental">Environmental</option>
+          <option value="management">Management</option>
+        </select>
+        <select id="floorFilter" onchange="applyFilters()">
+          <option value="all">All Floors</option>
+          <option value="1">Floor 1</option>
+          <option value="2">Floor 2</option>
+          <option value="3">Floor 3</option>
+        </select>
+        <select id="availFilter" onchange="applyFilters()">
+          <option value="all">All</option>
+          <option value="available">Available Only</option>
+          <option value="unavailable">Unavailable</option>
+        </select>
+        <span class="result-count" id="resultCount">— results</span>
+      </div>
+    </div>
+
+    <!-- Results Grid -->
+    <div class="results-grid" id="resultsGrid">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState" style="display:none">
+      <div class="empty-icon">📭</div>
+      <h3>No books found</h3>
+      <p>Try a different search term or adjust your filters.</p>
+    </div>
+  </main>
+
+  <!-- Book Detail Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" id="bookModal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-icon">⬡</span>
+        <span class="brand-name">SmartLib</span>
+        <p>SRKR Engineering College<br/>Library Management Portal</p>
+      </div>
+      <div class="footer-links"><h5>Navigate</h5><a href="index.html">Home</a><a href="search-books.html">Search</a><a href="reserve-book.html">Reserve</a><a href="catalog.html">Catalog</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 SmartLib · SRKR Engineering College</span></div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

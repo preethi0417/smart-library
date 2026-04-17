@@ -1,0 +1,143 @@
+/* RESERVE PAGE */
+.reserve-page {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 32px;
+  padding: 100px 8vw 80px;
+  min-height: 100vh;
+  align-items: start;
+}
+
+/* FORM CARD */
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-bottom: 20px;
+  animation: fadeUp 0.5s ease both;
+}
+.card-heading {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* BOOK SEARCH */
+.book-search-mini input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 13px 16px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+  margin-bottom: 14px;
+}
+.book-search-mini input:focus { border-color: var(--gold); }
+
+.book-picker-results { max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.picker-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: border-color 0.2s;
+}
+.picker-item:hover { border-color: rgba(201,168,76,0.4); }
+.picker-item.unavailable { opacity: 0.5; cursor: not-allowed; }
+.picker-title { font-size: 0.9rem; color: var(--text); font-weight: 500; }
+.picker-sub { font-size: 0.78rem; color: var(--text2); margin-top: 2px; }
+.picker-badge { flex-shrink: 0; margin-left: 12px; }
+
+/* SELECTED PREVIEW */
+.selected-book-preview {
+  background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.02));
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.preview-inner { flex: 1; }
+.preview-inner .b-title { font-size: 0.95rem; color: var(--text); font-weight: 600; }
+.preview-inner .b-sub { font-size: 0.8rem; color: var(--text2); margin-top: 3px; }
+.preview-inner .b-loc { font-size: 0.8rem; color: var(--gold); margin-top: 5px; }
+.change-book-btn { background: none; border: 1px solid var(--border); color: var(--text2); border-radius: 7px; padding: 7px 14px; cursor: pointer; font-size: 0.8rem; white-space: nowrap; transition: border-color 0.2s; }
+.change-book-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* FORM GRID */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 0.8rem; color: var(--text2); font-weight: 500; letter-spacing: 0.03em; }
+.form-group input, .form-group select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--gold); }
+.form-group input.error { border-color: var(--red); }
+
+.reserve-submit { width: 100%; padding: 16px; font-size: 1rem; margin-bottom: 12px; }
+.reserve-note { font-size: 0.8rem; color: var(--text2); text-align: center; }
+
+/* SIDEBAR */
+.reservations-sidebar {
+  position: sticky;
+  top: 84px;
+  animation: fadeUp 0.5s ease 0.15s both;
+}
+.sidebar-heading {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.res-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 14px;
+  position: relative;
+}
+.res-card-title { font-size: 0.9rem; color: var(--text); font-weight: 600; margin-bottom: 4px; }
+.res-card-sub { font-size: 0.78rem; color: var(--text2); }
+.res-card-loc { font-size: 0.8rem; color: var(--gold); margin-top: 8px; }
+.res-card-date { font-size: 0.73rem; color: var(--text3); margin-top: 6px; }
+.res-card-status {
+  position: absolute; top: 16px; right: 16px;
+}
+.no-res { font-size: 0.85rem; color: var(--text3); padding: 24px; text-align: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+
+/* SUCCESS MODAL */
+.modal-overlay { position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px; }
+.modal-overlay.open { display:flex; }
+.modal { background:var(--bg2);border:1px solid var(--border2);border-radius:18px;max-width:500px;width:100%;padding:40px;box-shadow:var(--shadow);animation:fadeUp 0.3s ease; }
+.modal-book-title { font-family:var(--font-serif);font-size:1.5rem;color:var(--text); }
+.success-icon { font-size:3.5rem;margin-bottom:16px; }
+.location-card { background:linear-gradient(135deg,rgba(201,168,76,0.1),rgba(201,168,76,0.04));border:1px solid rgba(201,168,76,0.25);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:center; }
+.loc-icon { font-size:1.8rem; }
+.loc-details h4 { color:var(--gold);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:3px; }
+.loc-details p { color:var(--text);font-size:0.95rem; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@media(max-width:1024px){ .reserve-page{grid-template-columns:1fr;} .reservations-sidebar{position:static;} }
+@media(max-width:640px){ .form-grid{grid-template-columns:1fr;} .reserve-page{padding-top:90px;} }

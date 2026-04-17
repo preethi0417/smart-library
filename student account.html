@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Account — SmartLib</title>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/student.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="student-shell">
+
+    <aside class="student-sidebar" id="sidebar">
+      <div class="sb-brand">
+        <span class="brand-icon">⬡</span><span class="brand-name">SmartLib</span>
+        <button class="sb-close" onclick="toggleSidebar()">✕</button>
+      </div>
+      <div class="sb-user">
+        <div class="sb-avatar" id="sbAvatar">?</div>
+        <div class="sb-user-info">
+          <div class="sb-name" id="sbName">—</div>
+          <div class="sb-id" id="sbId">—</div>
+        </div>
+      </div>
+      <nav class="sb-nav">
+        <a href="student-dashboard.html" class="sb-link"><span class="sb-icon">🏠</span> Dashboard</a>
+        <a href="student-mybooks.html" class="sb-link"><span class="sb-icon">📌</span> My Reservations<span class="sb-badge" id="sbResBadge"></span></a>
+        <a href="student-find.html" class="sb-link"><span class="sb-icon">🔍</span> Find Books</a>
+        <a href="student-account.html" class="sb-link active"><span class="sb-icon">👤</span> My Account</a>
+        <div class="sb-divider"></div>
+        <a href="catalog.html" class="sb-link"><span class="sb-icon">📚</span> Full Catalog</a>
+        <a href="index.html" class="sb-link"><span class="sb-icon">🌐</span> Main Website</a>
+      </nav>
+      <div class="sb-footer">
+        <button class="sb-logout" onclick="logoutUser()">🚪 Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="student-main">
+      <header class="student-topbar">
+        <button class="topbar-menu" onclick="toggleSidebar()">☰</button>
+        <div class="topbar-title">My Account</div>
+        <div class="topbar-right">
+          <div class="topbar-avatar" id="topbarAvatar">?</div>
+        </div>
+      </header>
+
+      <div class="student-content">
+
+        <!-- Profile Hero -->
+        <div class="acc-hero">
+          <div class="acc-avatar-wrap">
+            <div class="acc-avatar" id="accAvatar">?</div>
+            <div class="acc-avatar-ring"></div>
+          </div>
+          <div class="acc-hero-info">
+            <h1 class="acc-name" id="accName">—</h1>
+            <p class="acc-sub" id="accSub">—</p>
+            <p class="acc-email" id="accEmail">—</p>
+          </div>
+          <div class="acc-hero-stats" id="accHeroStats"></div>
+        </div>
+
+        <!-- Two column layout -->
+        <div class="acc-grid">
+
+          <!-- Left: Edit Profile -->
+          <div>
+            <div class="acc-card">
+              <div class="acc-card-header">
+                <h3>Personal Information</h3>
+                <span class="acc-card-tag" id="memberTag">Member</span>
+              </div>
+
+              <div class="acc-form">
+                <div class="acc-form-row">
+                  <div class="acc-field">
+                    <label>Full Name</label>
+                    <div class="acc-input-wrap"><span class="acc-icon">👤</span><input type="text" id="af-name" placeholder="Your full name"/></div>
+                  </div>
+                  <div class="acc-field">
+                    <label>Student ID</label>
+                    <div class="acc-input-wrap"><span class="acc-icon">🎓</span><input type="text" id="af-id" readonly style="opacity:0.5;cursor:not-allowed"/></div>
+                  </div>
+                </div>
+                <div class="acc-form-row">
+                  <div class="acc-field">
+                    <label>Email Address</label>
+                    <div class="acc-input-wrap"><span class="acc-icon">📧</span><input type="email" id="af-email" placeholder="your@email.com"/></div>
+                  </div>
+                  <div class="acc-field">
+                    <label>Branch</label>
+                    <div class="acc-input-wrap select-wrap"><span class="acc-icon">🏫</span>
+                      <select id="af-branch">
+                        <option value="">Select branch</option>
+                        <option>CSE</option><option>ECE</option><option>EEE</option>
+                        <option>ME</option><option>CE</option><option>IT</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="acc-form-row">
+                  <div class="acc-field">
+                    <label>Year of Study</label>
+                    <div class="acc-input-wrap select-wrap"><span class="acc-icon">📅</span>
+                      <select id="af-year">
+                        <option value="">Select year</option>
+                        <option>1st Year</option><option>2nd Year</option>
+                        <option>3rd Year</option><option>4th Year</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="acc-field">
+                    <label>Phone (optional)</label>
+                    <div class="acc-input-wrap"><span class="acc-icon">📱</span><input type="tel" id="af-phone" placeholder="+91 XXXXX XXXXX"/></div>
+                  </div>
+                </div>
+                <button class="btn-primary acc-save-btn" onclick="saveAccountInfo()">💾 Save Changes</button>
+              </div>
+            </div>
+
+            <!-- Change Password -->
+            <div class="acc-card" style="margin-top:20px">
+              <div class="acc-card-header"><h3>Change Password</h3></div>
+              <div class="acc-form">
+                <div class="acc-field">
+                  <label>Current Password</label>
+                  <div class="acc-input-wrap">
+                    <span class="acc-icon">🔒</span>
+                    <input type="password" id="af-old-pass" placeholder="Current password"/>
+                    <button class="acc-eye" onclick="togglePassField('af-old-pass',this)" type="button">👁</button>
+                  </div>
+                </div>
+                <div class="acc-form-row">
+                  <div class="acc-field">
+                    <label>New Password</label>
+                    <div class="acc-input-wrap">
+                      <span class="acc-icon">🔑</span>
+                      <input type="password" id="af-new-pass" placeholder="Min 6 characters" oninput="checkAccStrength()"/>
+                      <button class="acc-eye" onclick="togglePassField('af-new-pass',this)" type="button">👁</button>
+                    </div>
+                    <div class="acc-strength-bar"><div class="acc-strength-fill" id="accStrengthFill"></div></div>
+                    <span class="acc-strength-label" id="accStrengthLabel"></span>
+                  </div>
+                  <div class="acc-field">
+                    <label>Confirm New Password</label>
+                    <div class="acc-input-wrap">
+                      <span class="acc-icon">🔑</span>
+                      <input type="password" id="af-confirm-pass" placeholder="Repeat new password"/>
+                    </div>
+                  </div>
+                </div>
+                <button class="btn-outline acc-save-btn" onclick="changePassword()" style="margin-top:4px">🔐 Update Password</button>
+              </div>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="acc-card danger-card" style="margin-top:20px">
+              <div class="acc-card-header"><h3 style="color:var(--red)">⚠ Account Actions</h3></div>
+              <p style="font-size:0.875rem;color:var(--text2);margin-bottom:18px">These actions affect your session and account data.</p>
+              <div style="display:flex;gap:12px;flex-wrap:wrap">
+                <button class="btn-outline" style="border-color:var(--amber);color:var(--amber);padding:10px 22px;font-size:0.85rem" onclick="clearMyReservations()">🗑 Clear My Reservations</button>
+                <button class="btn-outline" style="border-color:var(--red);color:var(--red);padding:10px 22px;font-size:0.85rem" onclick="logoutUser()">🚪 Sign Out</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: ID Card + Activity -->
+          <div>
+            <!-- Student ID Card -->
+            <div class="student-id-card" id="studentIdCard">
+              <div class="id-card-top">
+                <div class="id-card-logo">⬡ SmartLib</div>
+                <div class="id-card-tag">LIBRARY CARD</div>
+              </div>
+              <div class="id-card-avatar" id="idCardAvatar">?</div>
+              <div class="id-card-name" id="idCardName">—</div>
+              <div class="id-card-sub" id="idCardSub">—</div>
+              <div class="id-card-divider"></div>
+              <div class="id-card-row">
+                <div class="id-card-field"><div class="id-key">Student ID</div><div class="id-val" id="idCardId">—</div></div>
+                <div class="id-card-field"><div class="id-key">Branch</div><div class="id-val" id="idCardBranch">—</div></div>
+              </div>
+              <div class="id-card-row" style="margin-top:10px">
+                <div class="id-card-field"><div class="id-key">Year</div><div class="id-val" id="idCardYear">—</div></div>
+                <div class="id-card-field"><div class="id-key">Issued</div><div class="id-val" id="idCardJoined">—</div></div>
+              </div>
+              <div class="id-card-barcode">
+                <div class="barcode-lines" id="idCardBarcode"></div>
+                <div class="barcode-num" id="idCardBarcodeNum">—</div>
+              </div>
+            </div>
+
+            <!-- Activity Summary -->
+            <div class="acc-card" style="margin-top:20px">
+              <div class="acc-card-header"><h3>Activity Summary</h3></div>
+              <div id="activitySummary"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/student.js"></script>
+  <script>initAccount();</script>
+</body>
+</html>

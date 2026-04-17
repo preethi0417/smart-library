@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard — SmartLib</title>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/admin.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><span class="brand-icon">⬡</span><span class="brand-name">SmartLib</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="search-books.html">Search Books</a></li>
+      <li><a href="reserve-book.html">Reserve</a></li>
+      <li><a href="catalog.html">Catalog</a></li>
+      <li><a href="admin.html" class="nav-admin active">Admin</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </nav>
+
+  <main class="admin-page">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <h3 class="sidebar-heading">Admin Panel</h3>
+      <nav class="admin-nav">
+        <button class="anav-btn active" onclick="switchTab('dashboard')">📊 Dashboard</button>
+        <button class="anav-btn" onclick="switchTab('add-book')" id="tab-add-book">➕ Add New Book</button>
+        <button class="anav-btn" onclick="switchTab('inventory')" id="tab-inventory">📦 Inventory</button>
+        <button class="anav-btn" onclick="switchTab('reservations')" id="tab-reservations">📌 Reservations</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <button class="btn-outline reset-btn" onclick="confirmReset()">🔄 Reset All Data</button>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="admin-content">
+
+      <!-- DASHBOARD TAB -->
+      <div class="tab-panel active" id="panel-dashboard">
+        <div class="panel-header">
+          <h2 class="panel-title">Dashboard</h2>
+          <p class="panel-sub">Library overview and quick stats</p>
+        </div>
+
+        <div class="dash-stats" id="dashStats"></div>
+
+        <div class="dash-two-col">
+          <!-- Domain breakdown -->
+          <div class="admin-card">
+            <h3 class="acard-title">Books by Domain</h3>
+            <div id="domainBreakdown"></div>
+          </div>
+          <!-- Recent reservations -->
+          <div class="admin-card">
+            <h3 class="acard-title">Recent Reservations</h3>
+            <div id="recentRes"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADD BOOK TAB -->
+      <div class="tab-panel" id="panel-add-book">
+        <div class="panel-header">
+          <h2 class="panel-title">Add New Book</h2>
+          <p class="panel-sub">Add a new title to the library catalog</p>
+        </div>
+
+        <div class="admin-card" style="max-width:680px">
+          <div class="add-form-grid">
+            <div class="form-group" style="grid-column:1/-1">
+              <label>Book Title *</label>
+              <input type="text" id="ab-title" placeholder="e.g. Engineering Mathematics Vol. 2"/>
+            </div>
+            <div class="form-group">
+              <label>Author *</label>
+              <input type="text" id="ab-author" placeholder="Author name"/>
+            </div>
+            <div class="form-group">
+              <label>ISBN</label>
+              <input type="text" id="ab-isbn" placeholder="e.g. 9788174091955"/>
+            </div>
+            <div class="form-group">
+              <label>Domain / Subject *</label>
+              <select id="ab-domain">
+                <option value="">Select subject</option>
+                <option value="mathematics">Mathematics</option>
+                <option value="physics">Physics</option>
+                <option value="chemistry">Chemistry</option>
+                <option value="cs">Computer Science</option>
+                <option value="electronics">Electronics</option>
+                <option value="electrical">Electrical</option>
+                <option value="mechanical">Mechanical</option>
+                <option value="civil">Civil</option>
+                <option value="drawing">Engineering Drawing</option>
+                <option value="environmental">Environmental</option>
+                <option value="management">Management</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Floor *</label>
+              <select id="ab-floor">
+                <option value="">Select floor</option>
+                <option value="1">Floor 1 (Ground)</option>
+                <option value="2">Floor 2 (First)</option>
+                <option value="3">Floor 3 (Second)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Shelf Number *</label>
+              <input type="text" id="ab-shelf" placeholder="e.g. A-7"/>
+            </div>
+            <div class="form-group">
+              <label>Number of Copies *</label>
+              <input type="number" id="ab-copies" min="1" value="1" placeholder="1"/>
+            </div>
+          </div>
+          <button class="btn-primary" style="margin-top:24px;padding:14px 32px" onclick="submitAddBook()">
+            ➕ Add Book to Catalog
+          </button>
+        </div>
+      </div>
+
+      <!-- INVENTORY TAB -->
+      <div class="tab-panel" id="panel-inventory">
+        <div class="panel-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px">
+          <div>
+            <h2 class="panel-title">Inventory</h2>
+            <p class="panel-sub">Manage book counts and remove titles</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <input type="text" id="invSearch" placeholder="Search inventory…" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:9px 14px;border-radius:9px;font-family:var(--font-sans);font-size:0.875rem;outline:none;width:220px" oninput="filterInventory()"/>
+            <select id="invDomain" onchange="filterInventory()" style="background:var(--surface);border:1px solid var(--border);color:var(--text2);padding:9px 14px;border-radius:9px;font-family:var(--font-sans);font-size:0.875rem;outline:none">
+              <option value="all">All Subjects</option>
+              <option value="mathematics">Mathematics</option>
+              <option value="physics">Physics</option>
+              <option value="chemistry">Chemistry</option>
+              <option value="cs">Computer Science</option>
+              <option value="electronics">Electronics</option>
+              <option value="electrical">Electrical</option>
+              <option value="mechanical">Mechanical</option>
+              <option value="civil">Civil</option>
+              <option value="drawing">Engineering Drawing</option>
+              <option value="environmental">Environmental</option>
+              <option value="management">Management</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-card" style="padding:0;overflow:hidden">
+          <table class="inv-table" id="invTable">
+            <thead>
+              <tr>
+                <th>Book</th>
+                <th>Domain</th>
+                <th>Location</th>
+                <th style="text-align:center">Copies</th>
+                <th style="text-align:center">Available</th>
+                <th style="text-align:center">Adjust</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="invBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RESERVATIONS TAB -->
+      <div class="tab-panel" id="panel-reservations">
+        <div class="panel-header">
+          <h2 class="panel-title">All Reservations</h2>
+          <p class="panel-sub">View and manage all student reservations</p>
+        </div>
+        <div id="allReservations"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Confirm Modal -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal" style="max-width:400px;text-align:center">
+      <div style="font-size:3rem;margin-bottom:16px">⚠️</div>
+      <h3 class="modal-book-title" id="confirmTitle">Confirm Action</h3>
+      <p style="color:var(--text2);margin:12px 0 28px" id="confirmMsg">Are you sure?</p>
+      <div style="display:flex;gap:12px;justify-content:center">
+        <button class="btn-outline" onclick="closeConfirm()">Cancel</button>
+        <button class="btn-primary" id="confirmOk" style="background:var(--red)">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

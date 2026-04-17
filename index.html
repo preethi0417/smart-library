@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartLib — College Library Portal</title>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/home.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">⬡</span>
+      <span class="brand-name">SmartLib</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="search-books.html">Search Books</a></li>
+      <li><a href="reserve-book.html">Reserve</a></li>
+      <li><a href="catalog.html">Catalog</a></li>
+      <li><a href="admin.html" class="nav-admin">Admin</a></li>
+        <li><a href="login.html" class="nav-login">Login</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <p class="hero-tag">✦ SRKR Engineering College Library</p>
+      <h1 class="hero-title">Your Smart<br/><span class="gradient-text">Library</span><br/>Portal</h1>
+      <p class="hero-sub">Search books, check availability, find their shelf location,<br/>and reserve — all in one place.</p>
+      <div class="hero-actions">
+        <a href="search-books.html" class="btn-primary">Search Books</a>
+        <a href="reserve-book.html" class="btn-outline">Reserve a Book</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card fc1">
+        <span class="fc-label">Available</span>
+        <span class="fc-num">1,240</span>
+        <span class="fc-sub">Books</span>
+      </div>
+      <div class="floating-card fc2">
+        <span class="fc-icon">📚</span>
+        <span class="fc-label">Domains</span>
+        <span class="fc-num">12</span>
+      </div>
+      <div class="floating-card fc3">
+        <span class="fc-icon">🏛️</span>
+        <span class="fc-label">Floors</span>
+        <span class="fc-num">3</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num" data-target="1240">0</span>
+      <span class="stat-label">Total Books</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="320">0</span>
+      <span class="stat-label">Reserved Today</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="12">0</span>
+      <span class="stat-label">Subjects</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="48">0</span>
+      <span class="stat-label">Shelves</span>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <p class="section-tag">What you can do</p>
+    <h2 class="section-title">Everything you need,<br/>all in one portal</h2>
+    <div class="feature-grid">
+      <a href="search-books.html" class="feature-card">
+        <div class="feat-icon-wrap">🔍</div>
+        <h3>Search Books</h3>
+        <p>Find any book by title, author, or subject. See real-time availability and exact shelf location.</p>
+        <span class="feat-arrow">→</span>
+      </a>
+      <a href="reserve-book.html" class="feature-card">
+        <div class="feat-icon-wrap">📌</div>
+        <h3>Reserve Books</h3>
+        <p>Reserve a book before heading to the library. Hold it for up to 24 hours with your student ID.</p>
+        <span class="feat-arrow">→</span>
+      </a>
+      <a href="catalog.html" class="feature-card featured">
+        <div class="feat-icon-wrap">📊</div>
+        <h3>Browse Catalog</h3>
+        <p>Explore the full library catalog organized by domain. Know exactly how many books are available per subject.</p>
+        <span class="feat-arrow">→</span>
+      </a>
+      <a href="search-books.html#floors" class="feature-card">
+        <div class="feat-icon-wrap">🗺️</div>
+        <h3>Floor & Shelf Map</h3>
+        <p>Not sure where to look? Find the exact floor, row, and shelf number for any book instantly.</p>
+        <span class="feat-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- DOMAIN QUICK LOOK -->
+  <section class="domains-section">
+    <p class="section-tag">Browse by Subject</p>
+    <h2 class="section-title">Popular Domains</h2>
+    <div class="domain-cards">
+      <div class="domain-card" onclick="location.href='catalog.html?domain=mathematics'">
+        <div class="d-icon">∑</div>
+        <div class="d-info">
+          <h4>Mathematics</h4>
+          <span class="d-count" id="dc-math">Loading…</span>
+        </div>
+        <div class="d-bar"><div class="d-fill" style="width:82%"></div></div>
+      </div>
+      <div class="domain-card" onclick="location.href='catalog.html?domain=physics'">
+        <div class="d-icon">⚛</div>
+        <div class="d-info">
+          <h4>Physics</h4>
+          <span class="d-count" id="dc-physics">Loading…</span>
+        </div>
+        <div class="d-bar"><div class="d-fill" style="width:65%"></div></div>
+      </div>
+      <div class="domain-card" onclick="location.href='catalog.html?domain=chemistry'">
+        <div class="d-icon">⚗</div>
+        <div class="d-info">
+          <h4>Chemistry</h4>
+          <span class="d-count" id="dc-chem">Loading…</span>
+        </div>
+        <div class="d-bar"><div class="d-fill" style="width:54%"></div></div>
+      </div>
+      <div class="domain-card" onclick="location.href='catalog.html?domain=cs'">
+        <div class="d-icon">💻</div>
+        <div class="d-info">
+          <h4>Computer Science</h4>
+          <span class="d-count" id="dc-cs">Loading…</span>
+        </div>
+        <div class="d-bar"><div class="d-fill" style="width:91%"></div></div>
+      </div>
+      <div class="domain-card" onclick="location.href='catalog.html?domain=electronics'">
+        <div class="d-icon">⚡</div>
+        <div class="d-info">
+          <h4>Electronics</h4>
+          <span class="d-count" id="dc-elec">Loading…</span>
+        </div>
+        <div class="d-bar"><div class="d-fill" style="width:70%"></div></div>
+      </div>
+      <div class="domain-card" onclick="location.href='catalog.html?domain=mechanical'">
+        <div class="d-icon">⚙</div>
+        <div class="d-info">
+          <h4>Mechanical</h4>
+          <span class="d-count" id="dc-mech">Loading…</span>
+        </div>
+        <div class="d-bar"><div class="d-fill" style="width:48%"></div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <a href="catalog.html" class="btn-outline">View All Subjects →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-icon">⬡</span>
+        <span class="brand-name">SmartLib</span>
+        <p>SRKR Engineering College<br/>Library Management Portal</p>
+      </div>
+      <div class="footer-links">
+        <h5>Navigate</h5>
+        <a href="index.html">Home</a>
+        <a href="search-books.html">Search</a>
+        <a href="reserve-book.html">Reserve</a>
+        <a href="catalog.html">Catalog</a>
+          <a href="login.html">Login</a>
+      </div>
+      <div class="footer-links">
+        <h5>Admin</h5>
+        <a href="admin.html">Dashboard</a>
+        <a href="admin.html#add-book">Add Book</a>
+        <a href="admin.html#inventory">Inventory</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 SmartLib · SRKR Engineering College</span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

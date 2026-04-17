@@ -1,0 +1,233 @@
+/* ADMIN PAGE */
+.admin-page {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100vh;
+  padding-top: 64px;
+}
+
+/* SIDEBAR */
+.admin-sidebar {
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  overflow-y: auto;
+}
+.admin-sidebar .sidebar-heading {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.admin-nav { display: flex; flex-direction: column; gap: 6px; }
+.anav-btn {
+  background: none;
+  border: none;
+  color: var(--text2);
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 9px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.anav-btn:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+.anav-btn.active { background: rgba(201,168,76,0.1); color: var(--gold); }
+.sidebar-spacer { flex: 1; }
+.reset-btn { width: 100%; text-align: center; font-size: 0.82rem; padding: 10px; border-color: var(--red); color: var(--red); }
+.reset-btn:hover { background: rgba(224,92,92,0.08); }
+
+/* CONTENT */
+.admin-content { padding: 36px 40px; }
+
+/* TAB PANELS */
+.tab-panel { display: none; animation: fadeUp 0.3s ease both; }
+.tab-panel.active { display: block; }
+
+.panel-header { margin-bottom: 28px; }
+.panel-title { font-family: var(--font-serif); font-size: 1.8rem; color: var(--text); }
+.panel-sub { color: var(--text2); margin-top: 4px; font-size: 0.875rem; }
+
+/* DASHBOARD STATS */
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.ds-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.ds-card-icon { font-size: 1.8rem; margin-bottom: 10px; }
+.ds-card-num { font-family: var(--font-serif); font-size: 2.2rem; color: var(--gold); font-weight: 700; line-height: 1; }
+.ds-card-label { font-size: 0.8rem; color: var(--text2); margin-top: 4px; }
+.ds-card-delta { font-size: 0.78rem; color: var(--teal); margin-top: 6px; }
+
+/* DASH TWO COL */
+.dash-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* ADMIN CARD */
+.admin-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 24px;
+}
+.acard-title {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--text);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* DOMAIN BREAKDOWN */
+.breakdown-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.br-label { font-size: 0.83rem; color: var(--text2); width: 130px; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.br-bar { flex: 1; height: 6px; background: rgba(255,255,255,0.07); border-radius: 3px; overflow: hidden; }
+.br-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--amber)); border-radius: 3px; transition: width 1s ease; }
+.br-num { font-size: 0.8rem; color: var(--gold); width: 40px; text-align: right; flex-shrink: 0; }
+
+/* RECENT RESERVATIONS */
+.res-row {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.res-row:last-child { border-bottom: none; }
+.rr-title { font-size: 0.875rem; color: var(--text); font-weight: 500; }
+.rr-sub { font-size: 0.78rem; color: var(--text2); margin-top: 2px; }
+.no-data { color: var(--text3); font-size: 0.875rem; text-align: center; padding: 24px 0; }
+
+/* ADD FORM */
+.add-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 0.8rem; color: var(--text2); font-weight: 500; }
+.form-group input, .form-group select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--gold); }
+.form-group input.error { border-color: var(--red); }
+
+/* INVENTORY TABLE */
+.inv-table { width: 100%; border-collapse: collapse; }
+.inv-table th {
+  text-align: left;
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+}
+.inv-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  vertical-align: middle;
+}
+.inv-table tr:last-child td { border-bottom: none; }
+.inv-table tr:hover td { background: rgba(255,255,255,0.02); }
+.inv-title { color: var(--text); font-weight: 500; font-size: 0.875rem; }
+.inv-author { color: var(--text2); font-size: 0.78rem; }
+.inv-domain-badge {
+  background: rgba(255,255,255,0.06);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  color: var(--text2);
+}
+.inv-loc { font-size: 0.8rem; color: var(--gold); }
+
+/* ADJUST BUTTONS */
+.adjust-group { display: flex; align-items: center; gap: 8px; justify-content: center; }
+.adj-btn {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.15s, color 0.15s;
+}
+.adj-btn:hover { border-color: var(--gold); color: var(--gold); }
+.adj-count { font-weight: 600; color: var(--text); min-width: 28px; text-align: center; }
+
+.del-btn {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--text3);
+  padding: 6px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: color 0.15s, border-color 0.15s;
+}
+.del-btn:hover { color: var(--red); border-color: var(--red); }
+
+/* ALL RESERVATIONS */
+.res-full-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: start;
+}
+.rfc-title { font-size: 0.95rem; color: var(--text); font-weight: 600; }
+.rfc-sub { font-size: 0.82rem; color: var(--text2); margin-top: 3px; }
+.rfc-meta { font-size: 0.78rem; color: var(--text3); margin-top: 8px; display: flex; gap: 16px; flex-wrap: wrap; }
+.rfc-loc { color: var(--gold); }
+
+/* MODAL */
+.modal-overlay { position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px; }
+.modal-overlay.open { display:flex; }
+.modal { background:var(--bg2);border:1px solid var(--border2);border-radius:18px;max-width:500px;width:100%;padding:40px;box-shadow:0 20px 60px rgba(0,0,0,0.6);animation:fadeUp 0.3s ease; }
+.modal-book-title { font-family:var(--font-serif);font-size:1.4rem;color:var(--text); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+@media(max-width:1024px){ .admin-page{grid-template-columns:1fr;} .admin-sidebar{position:static;height:auto;} .dash-stats{grid-template-columns:repeat(2,1fr);} .dash-two-col{grid-template-columns:1fr;} }
+@media(max-width:640px){ .admin-content{padding:24px 20px;} .add-form-grid{grid-template-columns:1fr;} .dash-stats{grid-template-columns:1fr 1fr;} }

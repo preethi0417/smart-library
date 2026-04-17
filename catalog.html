@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book Catalog — SmartLib</title>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/catalog.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><span class="brand-icon">⬡</span><span class="brand-name">SmartLib</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="search-books.html">Search Books</a></li>
+      <li><a href="reserve-book.html">Reserve</a></li>
+      <li><a href="catalog.html" class="active">Catalog</a></li>
+      <li><a href="admin.html" class="nav-admin">Admin</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </nav>
+
+  <main class="catalog-page">
+    <div class="page-header">
+      <p class="section-tag">Full collection</p>
+      <h1 class="section-title" style="margin-bottom:0">Book Catalog</h1>
+      <p style="color:var(--text2);margin-top:10px;">Browse all books organized by subject. See available counts at a glance.</p>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="summary-row" id="summaryRow"></div>
+
+    <!-- Domain Tabs -->
+    <div class="tab-bar" id="tabBar"></div>
+
+    <!-- Floor Map -->
+    <div class="floor-map">
+      <h3 class="section-title" style="font-size:1.3rem;margin-bottom:20px">🏛️ Floor Directory</h3>
+      <div class="floors-grid">
+        <div class="floor-card">
+          <div class="floor-num">1</div>
+          <div class="floor-info">
+            <h4>Ground Floor</h4>
+            <p>Mathematics · Physics · Chemistry · Engineering Drawing</p>
+          </div>
+          <div class="floor-shelves">Shelves A–C, I</div>
+        </div>
+        <div class="floor-card">
+          <div class="floor-num">2</div>
+          <div class="floor-info">
+            <h4>First Floor</h4>
+            <p>Computer Science · Electronics</p>
+          </div>
+          <div class="floor-shelves">Shelves D–E</div>
+        </div>
+        <div class="floor-card">
+          <div class="floor-num">3</div>
+          <div class="floor-info">
+            <h4>Second Floor</h4>
+            <p>Mechanical · Civil · Electrical · Environmental · Management</p>
+          </div>
+          <div class="floor-shelves">Shelves F–K</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Books by Domain -->
+    <div id="domainSections"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand"><span class="brand-icon">⬡</span><span class="brand-name">SmartLib</span><p>SRKR Engineering College<br/>Library Management Portal</p></div>
+      <div class="footer-links"><h5>Navigate</h5><a href="index.html">Home</a><a href="search-books.html">Search</a><a href="reserve-book.html">Reserve</a><a href="catalog.html">Catalog</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 SmartLib · SRKR Engineering College</span></div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

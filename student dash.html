@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Dashboard — SmartLib</title>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/student.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- STUDENT SHELL -->
+  <div class="student-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="student-sidebar" id="sidebar">
+      <div class="sb-brand">
+        <span class="brand-icon">⬡</span>
+        <span class="brand-name">SmartLib</span>
+        <button class="sb-close" onclick="toggleSidebar()">✕</button>
+      </div>
+
+      <div class="sb-user" id="sbUser">
+        <div class="sb-avatar" id="sbAvatar">?</div>
+        <div class="sb-user-info">
+          <div class="sb-name" id="sbName">Loading…</div>
+          <div class="sb-id" id="sbId">—</div>
+        </div>
+      </div>
+
+      <nav class="sb-nav">
+        <a href="student-dashboard.html" class="sb-link active">
+          <span class="sb-icon">🏠</span> Dashboard
+        </a>
+        <a href="student-mybooks.html" class="sb-link">
+          <span class="sb-icon">📌</span> My Reservations
+          <span class="sb-badge" id="sbResBadge"></span>
+        </a>
+        <a href="student-find.html" class="sb-link">
+          <span class="sb-icon">🔍</span> Find Books
+        </a>
+        <a href="student-account.html" class="sb-link">
+          <span class="sb-icon">👤</span> My Account
+        </a>
+        <div class="sb-divider"></div>
+        <a href="catalog.html" class="sb-link">
+          <span class="sb-icon">📚</span> Full Catalog
+        </a>
+        <a href="index.html" class="sb-link">
+          <span class="sb-icon">🌐</span> Main Website
+        </a>
+      </nav>
+
+      <div class="sb-footer">
+        <button class="sb-logout" onclick="logoutUser()">🚪 Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="student-main">
+
+      <!-- TOP BAR -->
+      <header class="student-topbar">
+        <button class="topbar-menu" onclick="toggleSidebar()">☰</button>
+        <div class="topbar-title" id="topbarTitle">Dashboard</div>
+        <div class="topbar-right">
+          <div class="topbar-avatar" id="topbarAvatar">?</div>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <div class="student-content">
+
+        <!-- WELCOME BANNER -->
+        <div class="welcome-banner">
+          <div class="wb-left">
+            <p class="wb-tag">Good day 👋</p>
+            <h1 class="wb-title" id="welcomeName">Welcome back!</h1>
+            <p class="wb-sub">Here's what's happening with your library account today.</p>
+          </div>
+          <div class="wb-art">
+            <div class="wb-circle c1"></div>
+            <div class="wb-circle c2"></div>
+            <div class="wb-icon-big">📚</div>
+          </div>
+        </div>
+
+        <!-- QUICK STATS -->
+        <div class="qs-grid" id="quickStats"></div>
+
+        <!-- TWO COLUMNS -->
+        <div class="dash-cols">
+
+          <!-- Active Reservations -->
+          <div class="dash-card">
+            <div class="dc-header">
+              <h3>Active Reservations</h3>
+              <a href="student-mybooks.html" class="dc-link">View all →</a>
+            </div>
+            <div id="activeRes"></div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="dash-card">
+            <div class="dc-header"><h3>Quick Actions</h3></div>
+            <div class="quick-actions">
+              <a href="student-find.html" class="qa-card">
+                <div class="qa-icon">🔍</div>
+                <div class="qa-label">Search Books</div>
+                <div class="qa-sub">Find by title, author or subject</div>
+              </a>
+              <a href="student-mybooks.html" class="qa-card">
+                <div class="qa-icon">📌</div>
+                <div class="qa-label">My Reservations</div>
+                <div class="qa-sub">View & manage holds</div>
+              </a>
+              <a href="catalog.html" class="qa-card">
+                <div class="qa-icon">📊</div>
+                <div class="qa-label">Browse Catalog</div>
+                <div class="qa-sub">Explore by subject</div>
+              </a>
+              <a href="student-account.html" class="qa-card">
+                <div class="qa-icon">👤</div>
+                <div class="qa-label">My Account</div>
+                <div class="qa-sub">Edit profile & password</div>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- DOMAIN AVAILABILITY -->
+        <div class="dash-card full-card">
+          <div class="dc-header">
+            <h3>Library At a Glance</h3>
+            <a href="catalog.html" class="dc-link">Full catalog →</a>
+          </div>
+          <div class="domain-glance" id="domainGlance"></div>
+        </div>
+
+        <!-- FLOOR MAP -->
+        <div class="dash-card full-card">
+          <div class="dc-header"><h3>🏛️ Floor Directory</h3></div>
+          <div class="floor-strip">
+            <div class="fs-item">
+              <div class="fs-num">1</div>
+              <div class="fs-info">
+                <strong>Ground Floor</strong>
+                <span>Mathematics · Physics · Chemistry · Engineering Drawing</span>
+                <span class="fs-shelves">Shelves A–C, I</span>
+              </div>
+            </div>
+            <div class="fs-item">
+              <div class="fs-num">2</div>
+              <div class="fs-info">
+                <strong>First Floor</strong>
+                <span>Computer Science · Electronics</span>
+                <span class="fs-shelves">Shelves D–E</span>
+              </div>
+            </div>
+            <div class="fs-item">
+              <div class="fs-num">3</div>
+              <div class="fs-info">
+                <strong>Second Floor</strong>
+                <span>Mechanical · Civil · Electrical · Environmental · Management</span>
+                <span class="fs-shelves">Shelves F–K</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/student.js"></script>
+  <script>initDashboard();</script>
+</body>
+</html>
