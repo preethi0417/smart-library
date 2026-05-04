@@ -8,7 +8,9 @@
 
 /* SIDEBAR */
 .admin-sidebar {
-  background: var(--bg2);
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-right: 1px solid var(--border);
   padding: 32px 20px;
   display: flex;
@@ -39,8 +41,8 @@
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }
-.anav-btn:hover { background: rgba(255,255,255,0.05); color: var(--text); }
-.anav-btn.active { background: rgba(201,168,76,0.1); color: var(--gold); }
+.anav-btn:hover { background: rgba(0,0,0,0.04); color: var(--text); }
+.anav-btn.active { background: rgba(42,92,130,0.1); color: var(--gold); }
 .sidebar-spacer { flex: 1; }
 .reset-btn { width: 100%; text-align: center; font-size: 0.82rem; padding: 10px; border-color: var(--red); color: var(--red); }
 .reset-btn:hover { background: rgba(224,92,92,0.08); }
@@ -65,9 +67,12 @@
 }
 .ds-card {
   background: var(--surface);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 24px;
+  box-shadow: var(--shadow);
 }
 .ds-card-icon { font-size: 1.8rem; margin-bottom: 10px; }
 .ds-card-num { font-family: var(--font-serif); font-size: 2.2rem; color: var(--gold); font-weight: 700; line-height: 1; }
@@ -84,10 +89,13 @@
 /* ADMIN CARD */
 .admin-card {
   background: var(--surface);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 28px;
   margin-bottom: 24px;
+  box-shadow: var(--shadow);
 }
 .acard-title {
   font-family: var(--font-serif);
@@ -106,7 +114,7 @@
   margin-bottom: 12px;
 }
 .br-label { font-size: 0.83rem; color: var(--text2); width: 130px; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.br-bar { flex: 1; height: 6px; background: rgba(255,255,255,0.07); border-radius: 3px; overflow: hidden; }
+.br-bar { flex: 1; height: 6px; background: rgba(0,0,0,0.06); border-radius: 3px; overflow: hidden; }
 .br-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--amber)); border-radius: 3px; transition: width 1s ease; }
 .br-num { font-size: 0.8rem; color: var(--gold); width: 40px; text-align: right; flex-shrink: 0; }
 
@@ -156,7 +164,7 @@
   color: var(--text3);
   padding: 12px 18px;
   border-bottom: 1px solid var(--border);
-  background: var(--bg2);
+  background: rgba(0,0,0,0.03);
 }
 .inv-table td {
   padding: 14px 18px;
@@ -165,11 +173,11 @@
   vertical-align: middle;
 }
 .inv-table tr:last-child td { border-bottom: none; }
-.inv-table tr:hover td { background: rgba(255,255,255,0.02); }
+.inv-table tr:hover td { background: rgba(0,0,0,0.02); }
 .inv-title { color: var(--text); font-weight: 500; font-size: 0.875rem; }
 .inv-author { color: var(--text2); font-size: 0.78rem; }
 .inv-domain-badge {
-  background: rgba(255,255,255,0.06);
+  background: rgba(0,0,0,0.06);
   border-radius: 6px;
   padding: 3px 10px;
   font-size: 0.75rem;
@@ -208,10 +216,13 @@
 /* ALL RESERVATIONS */
 .res-full-card {
   background: var(--surface);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 20px 24px;
   margin-bottom: 14px;
+  box-shadow: var(--shadow);
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 12px;

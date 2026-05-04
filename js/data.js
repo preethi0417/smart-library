@@ -200,3 +200,45 @@ function availabilityBadge(book) {
   if (book.available <= 2)  return `<span class="badge badge-reserved">${book.available} left</span>`;
   return `<span class="badge badge-available">${book.available} available</span>`;
 }
+
+// ── Auth Navbar Handler ─────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const sessionStr = localStorage.getItem('smartlib_session');
+    if (sessionStr) {
+      const session = JSON.parse(sessionStr);
+      if (session) {
+        const adminLink = document.querySelector('.nav-admin');
+        const loginLink = document.querySelector('.nav-login');
+        if (adminLink) adminLink.parentElement.remove();
+        
+        if (loginLink) {
+          const li = loginLink.parentElement;
+          if (session.studentId) {
+            const initials = session.name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+            const firstName = session.name.split(' ')[0];
+            li.innerHTML = `
+              <a href="student-account.html" class="nav-profile">
+                <div class="nav-avatar">${initials}</div>
+                <div class="nav-profile-text">
+                  <span class="np-name">${firstName}</span>
+                  <span class="np-id">${session.studentId}</span>
+                </div>
+              </a>
+            `;
+          } else if (session.role === 'admin') {
+            li.innerHTML = `
+              <a href="admin.html" class="nav-profile" style="background: rgba(201,168,76,0.1); border-color: var(--gold);">
+                <div class="nav-avatar" style="background: var(--gold); color: #fff;">A</div>
+                <div class="nav-profile-text">
+                  <span class="np-name">Admin</span>
+                  <span class="np-id">Dashboard</span>
+                </div>
+              </a>
+            `;
+          }
+        }
+      }
+    }
+  } catch(e) {}
+});

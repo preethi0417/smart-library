@@ -1,7 +1,11 @@
 // CATALOG PAGE JS
-const DOMAIN_ICONS = {mathematics:'∑',physics:'⚛',chemistry:'⚗',cs:'💻',electronics:'⚡',electrical:'🔌',mechanical:'⚙',civil:'🏗',drawing:'✏',environmental:'🌿',management:'📈'};
+if (typeof DOMAIN_ICONS === 'undefined') {
+  window.DOMAIN_ICONS = {mathematics:'∑',physics:'⚛',chemistry:'⚗',cs:'💻',electronics:'⚡',electrical:'🔌',mechanical:'⚙',civil:'🏗',drawing:'✏',environmental:'🌿',management:'📈'};
+}
 
 let currentDomain = 'all';
+let currentCatalogPage = 1;
+const catalogPageSize = 3; // domains per page
 
 document.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(location.search);
@@ -58,6 +62,7 @@ function buildTabs() {
 
 function switchDomain(domain) {
   currentDomain = domain;
+  currentCatalogPage = 1;
   buildSummary();
   buildTabs();
   renderSections();
@@ -73,7 +78,11 @@ function renderSections() {
     ? Object.keys(stats)
     : [currentDomain];
 
-  container.innerHTML = domains.map((domain, idx) => {
+  const totalPages = Math.ceil(domains.length / catalogPageSize);
+  const start = (currentCatalogPage - 1) * catalogPageSize;
+  const paginatedDomains = domains.slice(start, start + catalogPageSize);
+
+  container.innerHTML = paginatedDomains.map((domain, idx) => {
     const s     = stats[domain];
     const books = db.books.filter(b => b.domain === domain);
     if (!books.length) return '';
@@ -91,7 +100,7 @@ function renderSections() {
         </td>
         <td>${availabilityBadge(b)}</td>
         <td>
-          <a href="reserve-book.html?book=${b.id}" class="btn-primary" style="padding:7px 16px;font-size:0.8rem;${b.available===0?'opacity:0.4;pointer-events:none':''}">
+          <a href="${location.pathname.includes('student-') ? 'student-reserve.html' : 'reserve-book.html'}?book=${b.id}" class="btn-primary" style="padding:7px 16px;font-size:0.8rem;${b.available===0?'opacity:0.4;pointer-events:none':''}">
             Reserve
           </a>
         </td>
@@ -129,6 +138,37 @@ function renderSections() {
       </div>
     `;
   }).join('');
+  
+  renderCatalogPagination(totalPages);
+}
+
+function renderCatalogPagination(totalPages) {
+  let paginationContainer = document.getElementById('catalogPaginationControls');
+  if (!paginationContainer) {
+    paginationContainer = document.createElement('div');
+    paginationContainer.id = 'catalogPaginationControls';
+    paginationContainer.className = 'pagination';
+    paginationContainer.style.cssText = 'display:flex; justify-content:center; gap:15px; margin-top:30px; margin-bottom:50px; align-items:center; width:100%;';
+    const domainSections = document.getElementById('domainSections');
+    domainSections.parentNode.insertBefore(paginationContainer, domainSections.nextSibling);
+  }
+  
+  if (totalPages <= 1) {
+    paginationContainer.innerHTML = '';
+    return;
+  }
+  
+  paginationContainer.innerHTML = `
+    <button class="btn-primary" style="padding:8px 16px; ${currentCatalogPage === 1 ? 'opacity:0.5;pointer-events:none;' : ''}" onclick="changeCatalogPage(${currentCatalogPage - 1})">← Prev</button>
+    <span style="font-weight:500;">Page ${currentCatalogPage} of ${totalPages}</span>
+    <button class="btn-primary" style="padding:8px 16px; ${currentCatalogPage === totalPages ? 'opacity:0.5;pointer-events:none;' : ''}" onclick="changeCatalogPage(${currentCatalogPage + 1})">Next →</button>
+  `;
+}
+
+function changeCatalogPage(page) {
+  currentCatalogPage = page;
+  renderSections();
+  document.getElementById('domainSections').scrollIntoView({ behavior:'smooth', block:'start' });
 }
 
 function toggleMenu() { document.querySelector('.nav-links').classList.toggle('open'); }

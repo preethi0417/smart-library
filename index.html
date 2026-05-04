@@ -1,206 +1,341 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>SmartLib — College Library Portal</title>
-  <link rel="stylesheet" href="css/global.css"/>
-  <link rel="stylesheet" href="css/home.css"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome — SmartLib</title>
+  <link rel="stylesheet" href="css/global.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f5f1e8;
+      background-image: url('library_bg.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+      color: #333333;
+      overflow-x: hidden;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(245, 241, 232, 0.85);
+      z-index: 1;
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1200px;
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 60px;
+    }
+
+    /* Left Side Content */
+    .hero-content {
+      flex: 1.2;
+      max-width: 600px;
+      animation: slideIn 1s ease forwards;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.5rem;
+      font-weight: 700;
+      margin: 0 0 15px 0;
+      line-height: 1.1;
+      color: #1a1a1a;
+    }
+
+    .hero-subtitle {
+      font-size: 1.3rem;
+      line-height: 1.6;
+      color: #4a4a4a;
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 12px;
+      padding: 20px;
+      transition: transform 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .stat-value {
+      font-size: 2.2rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #666;
+      font-weight: 500;
+    }
+
+    /* Right Side Login */
+    .login-box {
+      flex: 0.8;
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+      animation: fadeIn 1s ease forwards 0.2s;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .login-box h2 {
+      margin: 0 0 5px 0;
+      font-size: 2rem;
+      color: var(--primary);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .login-box p {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #444;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      color: #333;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+    }
+
+    .form-control::placeholder {
+      color: #999;
+    }
+
+    .form-control:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(42, 92, 130, 0.1);
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 16px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .btn-login:hover {
+      background: #1e4563;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 15px rgba(42, 92, 130, 0.2);
+    }
+
+    .error-msg {
+      color: #d32f2f;
+      background: #ffebee;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      display: none;
+      border: 1px solid #ffcdd2;
+    }
+
+    .guest-link {
+      display: block;
+      text-align: center;
+      margin-top: 25px;
+      color: #666;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+    }
+
+    .guest-link:hover {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    @media (max-width: 900px) {
+      body { height: auto; }
+      .content-wrapper { flex-direction: column; padding: 40px 20px; gap: 40px; }
+      .hero-content { margin-top: 40px; }
+    }
+  </style>
 </head>
 <body>
-  <!-- NAV -->
-  <nav class="navbar">
-    <div class="nav-brand">
-      <span class="brand-icon">⬡</span>
-      <span class="brand-name">SmartLib</span>
-    </div>
-    <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="search-books.html">Search Books</a></li>
-      <li><a href="reserve-book.html">Reserve</a></li>
-      <li><a href="catalog.html">Catalog</a></li>
-      <li><a href="admin.html" class="nav-admin">Admin</a></li>
-        <li><a href="login.html" class="nav-login">Login</a></li>
-    </ul>
-    <button class="hamburger" onclick="toggleMenu()">☰</button>
-  </nav>
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg-grid"></div>
+  
+  <div class="hero-overlay"></div>
+  
+  <div class="content-wrapper">
+    <!-- Left Side: Info & Data -->
     <div class="hero-content">
-      <p class="hero-tag">✦ SRKR Engineering College Library</p>
-      <h1 class="hero-title">Your Smart<br/><span class="gradient-text">Library</span><br/>Portal</h1>
-      <p class="hero-sub">Search books, check availability, find their shelf location,<br/>and reserve — all in one place.</p>
-      <div class="hero-actions">
-        <a href="search-books.html" class="btn-primary">Search Books</a>
-        <a href="reserve-book.html" class="btn-outline">Reserve a Book</a>
+      <h1 class="hero-title">Welcome to SmartLib</h1>
+      <p class="hero-subtitle">The next-generation library ecosystem designed to empower your academic journey with seamless access to knowledge.</p>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">30+</div>
+          <div class="stat-label">Subject Domains</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">5,000+</div>
+          <div class="stat-label">Unique Titles</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">24/7</div>
+          <div class="stat-label">Digital Access</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">3</div>
+          <div class="stat-label">Dedicated Floors</div>
+        </div>
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="floating-card fc1">
-        <span class="fc-label">Available</span>
-        <span class="fc-num">1,240</span>
-        <span class="fc-sub">Books</span>
-      </div>
-      <div class="floating-card fc2">
-        <span class="fc-icon">📚</span>
-        <span class="fc-label">Domains</span>
-        <span class="fc-num">12</span>
-      </div>
-      <div class="floating-card fc3">
-        <span class="fc-icon">🏛️</span>
-        <span class="fc-label">Floors</span>
-        <span class="fc-num">3</span>
-      </div>
-    </div>
-  </section>
 
-  <!-- STATS BAR -->
-  <section class="stats-bar">
-    <div class="stat-item">
-      <span class="stat-num" data-target="1240">0</span>
-      <span class="stat-label">Total Books</span>
+    <!-- Right Side: Login Box -->
+    <div class="login-box">
+      <h2>Student Portal</h2>
+      <p>Log in to reserve books and manage your account.</p>
+      
+      <div class="error-msg" id="errorMsg">Invalid credentials. Please try again.</div>
+      
+      <form id="unifiedLoginForm">
+        <div class="form-group">
+          <label for="usernameInput">University ID / Username</label>
+          <input type="text" id="usernameInput" class="form-control" placeholder="e.g. student" required autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="passwordInput">Password</label>
+          <input type="password" id="passwordInput" class="form-control" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-login">Sign In</button>
+      </form>
+      
+      <a href="#" onclick="guestLogin(event)" class="guest-link">Don't have an account? <strong style="color:var(--accent)">Explore as Guest ➝</strong></a>
     </div>
-    <div class="stat-divider"></div>
-    <div class="stat-item">
-      <span class="stat-num" data-target="320">0</span>
-      <span class="stat-label">Reserved Today</span>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat-item">
-      <span class="stat-num" data-target="12">0</span>
-      <span class="stat-label">Subjects</span>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat-item">
-      <span class="stat-num" data-target="48">0</span>
-      <span class="stat-label">Shelves</span>
-    </div>
-  </section>
+  </div>
 
-  <!-- FEATURES -->
-  <section class="features">
-    <p class="section-tag">What you can do</p>
-    <h2 class="section-title">Everything you need,<br/>all in one portal</h2>
-    <div class="feature-grid">
-      <a href="search-books.html" class="feature-card">
-        <div class="feat-icon-wrap">🔍</div>
-        <h3>Search Books</h3>
-        <p>Find any book by title, author, or subject. See real-time availability and exact shelf location.</p>
-        <span class="feat-arrow">→</span>
-      </a>
-      <a href="reserve-book.html" class="feature-card">
-        <div class="feat-icon-wrap">📌</div>
-        <h3>Reserve Books</h3>
-        <p>Reserve a book before heading to the library. Hold it for up to 24 hours with your student ID.</p>
-        <span class="feat-arrow">→</span>
-      </a>
-      <a href="catalog.html" class="feature-card featured">
-        <div class="feat-icon-wrap">📊</div>
-        <h3>Browse Catalog</h3>
-        <p>Explore the full library catalog organized by domain. Know exactly how many books are available per subject.</p>
-        <span class="feat-arrow">→</span>
-      </a>
-      <a href="search-books.html#floors" class="feature-card">
-        <div class="feat-icon-wrap">🗺️</div>
-        <h3>Floor & Shelf Map</h3>
-        <p>Not sure where to look? Find the exact floor, row, and shelf number for any book instantly.</p>
-        <span class="feat-arrow">→</span>
-      </a>
-    </div>
-  </section>
+  <script>
+    document.getElementById('unifiedLoginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const user = document.getElementById('usernameInput').value.trim();
+      const pass = document.getElementById('passwordInput').value;
+      const err  = document.getElementById('errorMsg');
 
-  <!-- DOMAIN QUICK LOOK -->
-  <section class="domains-section">
-    <p class="section-tag">Browse by Subject</p>
-    <h2 class="section-title">Popular Domains</h2>
-    <div class="domain-cards">
-      <div class="domain-card" onclick="location.href='catalog.html?domain=mathematics'">
-        <div class="d-icon">∑</div>
-        <div class="d-info">
-          <h4>Mathematics</h4>
-          <span class="d-count" id="dc-math">Loading…</span>
-        </div>
-        <div class="d-bar"><div class="d-fill" style="width:82%"></div></div>
-      </div>
-      <div class="domain-card" onclick="location.href='catalog.html?domain=physics'">
-        <div class="d-icon">⚛</div>
-        <div class="d-info">
-          <h4>Physics</h4>
-          <span class="d-count" id="dc-physics">Loading…</span>
-        </div>
-        <div class="d-bar"><div class="d-fill" style="width:65%"></div></div>
-      </div>
-      <div class="domain-card" onclick="location.href='catalog.html?domain=chemistry'">
-        <div class="d-icon">⚗</div>
-        <div class="d-info">
-          <h4>Chemistry</h4>
-          <span class="d-count" id="dc-chem">Loading…</span>
-        </div>
-        <div class="d-bar"><div class="d-fill" style="width:54%"></div></div>
-      </div>
-      <div class="domain-card" onclick="location.href='catalog.html?domain=cs'">
-        <div class="d-icon">💻</div>
-        <div class="d-info">
-          <h4>Computer Science</h4>
-          <span class="d-count" id="dc-cs">Loading…</span>
-        </div>
-        <div class="d-bar"><div class="d-fill" style="width:91%"></div></div>
-      </div>
-      <div class="domain-card" onclick="location.href='catalog.html?domain=electronics'">
-        <div class="d-icon">⚡</div>
-        <div class="d-info">
-          <h4>Electronics</h4>
-          <span class="d-count" id="dc-elec">Loading…</span>
-        </div>
-        <div class="d-bar"><div class="d-fill" style="width:70%"></div></div>
-      </div>
-      <div class="domain-card" onclick="location.href='catalog.html?domain=mechanical'">
-        <div class="d-icon">⚙</div>
-        <div class="d-info">
-          <h4>Mechanical</h4>
-          <span class="d-count" id="dc-mech">Loading…</span>
-        </div>
-        <div class="d-bar"><div class="d-fill" style="width:48%"></div></div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:2.5rem">
-      <a href="catalog.html" class="btn-outline">View All Subjects →</a>
-    </div>
-  </section>
+      // Secret Admin Routing
+      if (user === 'admin' && pass === 'admin123') {
+        localStorage.setItem('smartlib_session', JSON.stringify({ role: 'admin', name: 'Admin' }));
+        window.location.href = 'admin.html';
+      } 
+      // Student Routing
+      else if (user === 'student' && pass === 'student123') {
+        const demoStudent = {
+          id: 'STU98765',
+          studentId: 'STU98765',
+          name: 'Demo Student',
+          email: 'student@srkr.edu',
+          branch: 'CSE',
+          phone: '9876543210'
+        };
+        localStorage.setItem('smartlib_session', JSON.stringify(demoStudent));
+        window.location.href = 'student-dashboard.html';
+      } 
+      // Error
+      else {
+        err.style.display = 'block';
+        const loginBox = document.querySelector('.login-box');
+        loginBox.style.transform = 'translateX(10px)';
+        setTimeout(() => loginBox.style.transform = 'translateX(-10px)', 100);
+        setTimeout(() => loginBox.style.transform = 'translateX(10px)', 200);
+        setTimeout(() => loginBox.style.transform = 'translateX(0)', 300);
+      }
+    });
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <span class="brand-icon">⬡</span>
-        <span class="brand-name">SmartLib</span>
-        <p>SRKR Engineering College<br/>Library Management Portal</p>
-      </div>
-      <div class="footer-links">
-        <h5>Navigate</h5>
-        <a href="index.html">Home</a>
-        <a href="search-books.html">Search</a>
-        <a href="reserve-book.html">Reserve</a>
-        <a href="catalog.html">Catalog</a>
-          <a href="login.html">Login</a>
-      </div>
-      <div class="footer-links">
-        <h5>Admin</h5>
-        <a href="admin.html">Dashboard</a>
-        <a href="admin.html#add-book">Add Book</a>
-        <a href="admin.html#inventory">Inventory</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2025 SmartLib · SRKR Engineering College</span>
-    </div>
-  </footer>
-
-  <script src="js/data.js"></script>
-  <script src="js/home.js"></script>
+    function guestLogin(e) {
+      e.preventDefault();
+      const guestStudent = {
+        id: 'GUEST000',
+        studentId: 'GUEST000',
+        name: 'Guest User',
+        email: 'guest@srkr.edu',
+        branch: 'Guest',
+        phone: '0000000000'
+      };
+      localStorage.setItem('smartlib_session', JSON.stringify(guestStudent));
+      window.location.href = 'student-dashboard.html';
+    }
+  </script>
 </body>
 </html>

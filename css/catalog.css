@@ -18,7 +18,7 @@
   transition: border-color 0.2s, transform 0.2s;
   position: relative; overflow: hidden;
 }
-.summary-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-3px); }
+.summary-card:hover { border-color: rgba(42,92,130,0.3); transform: translateY(-3px); box-shadow: var(--shadow); }
 .summary-card.active { border-color: var(--gold); background: linear-gradient(135deg, rgba(201,168,76,0.08), var(--surface)); }
 .sc-icon { font-size: 1.6rem; margin-bottom: 10px; }
 .sc-label { font-size: 0.75rem; color: var(--text2); text-transform: uppercase; letter-spacing: 0.06em; }
@@ -126,7 +126,7 @@
   vertical-align: middle;
 }
 .domain-books-table tr:last-child td { border-bottom: none; }
-.domain-books-table tr:hover td { background: rgba(255,255,255,0.02); }
+.domain-books-table tr:hover td { background: rgba(42,92,130,0.03); }
 .domain-books-table tbody tr { transition: background 0.15s; }
 .td-title { color: var(--text); font-weight: 500; }
 .td-author { color: var(--text2); font-size: 0.82rem; margin-top: 2px; }

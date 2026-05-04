@@ -8,10 +8,14 @@ const DOMAIN_ICONS = {
 
 let allBooks = [];
 let currentBook = null;
+let currentResults = [];
+let currentPage = 1;
+const pageSize = 12;
 
 document.addEventListener('DOMContentLoaded', () => {
   allBooks = getDB().books;
-  renderBooks(allBooks);
+  currentResults = [...allBooks];
+  renderBooks();
 
   const input = document.getElementById('searchInput');
   input.addEventListener('input', applyFilters);
@@ -27,7 +31,7 @@ function applyFilters() {
   const floor  = document.getElementById('floorFilter').value;
   const avail  = document.getElementById('availFilter').value;
 
-  let results = allBooks.filter(b => {
+  currentResults = allBooks.filter(b => {
     const matchQ = !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q)
                       || b.domain.toLowerCase().includes(q) || b.isbn.includes(q)
                       || b.shelf.toLowerCase().includes(q);
@@ -37,7 +41,8 @@ function applyFilters() {
     return matchQ && matchD && matchF && matchA;
   });
 
-  renderBooks(results);
+  currentPage = 1;
+  renderBooks();
   document.getElementById('clearBtn').style.display = q ? 'block' : 'none';
 }
 
@@ -46,15 +51,24 @@ function clearSearch() {
   applyFilters();
 }
 
-function renderBooks(books) {
+function renderBooks() {
   const grid  = document.getElementById('resultsGrid');
   const empty = document.getElementById('emptyState');
-  document.getElementById('resultCount').textContent = `${books.length} result${books.length!==1?'s':''}`;
+  document.getElementById('resultCount').textContent = `${currentResults.length} result${currentResults.length!==1?'s':''}`;
 
-  if (books.length === 0) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
+  if (currentResults.length === 0) { 
+    grid.innerHTML = ''; 
+    empty.style.display = 'block'; 
+    removePagination();
+    return; 
+  }
   empty.style.display = 'none';
 
-  grid.innerHTML = books.map((b,i) => `
+  const start = (currentPage - 1) * pageSize;
+  const end = start + pageSize;
+  const paginatedBooks = currentResults.slice(start, end);
+
+  grid.innerHTML = paginatedBooks.map((b,i) => `
     <div class="book-card" onclick="openModal('${b.id}')" style="animation-delay:${i*0.04}s">
       <div class="book-card-header">
         <div class="book-domain-icon">${DOMAIN_ICONS[b.domain]||'📖'}</div>
@@ -89,6 +103,45 @@ function renderBooks(books) {
       </div>
     </div>
   `).join('');
+  
+  renderPagination();
+}
+
+function renderPagination() {
+  let paginationContainer = document.getElementById('paginationControls');
+  if (!paginationContainer) {
+    paginationContainer = document.createElement('div');
+    paginationContainer.id = 'paginationControls';
+    paginationContainer.className = 'pagination';
+    paginationContainer.style.cssText = 'display:flex; justify-content:center; gap:15px; margin-top:30px; align-items:center; width:100%;';
+    document.getElementById('resultsGrid').parentNode.insertBefore(paginationContainer, document.getElementById('emptyState'));
+  }
+  
+  const totalPages = Math.ceil(currentResults.length / pageSize);
+  if (totalPages <= 1) {
+    paginationContainer.innerHTML = '';
+    return;
+  }
+  
+  paginationContainer.innerHTML = `
+    <button class="btn-primary" style="padding:8px 16px; ${currentPage === 1 ? 'opacity:0.5;pointer-events:none;' : ''}" onclick="changePage(${currentPage - 1})">← Prev</button>
+    <span style="font-weight:500;">Page ${currentPage} of ${totalPages}</span>
+    <button class="btn-primary" style="padding:8px 16px; ${currentPage === totalPages ? 'opacity:0.5;pointer-events:none;' : ''}" onclick="changePage(${currentPage + 1})">Next →</button>
+  `;
+}
+
+function changePage(page) {
+  const totalPages = Math.ceil(currentResults.length / pageSize);
+  if (page >= 1 && page <= totalPages) {
+    currentPage = page;
+    renderBooks();
+    window.scrollTo(0, 0);
+  }
+}
+
+function removePagination() {
+  const paginationContainer = document.getElementById('paginationControls');
+  if (paginationContainer) paginationContainer.innerHTML = '';
 }
 
 function openModal(bookId) {

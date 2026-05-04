@@ -66,7 +66,12 @@ function loadDashboard() {
 }
 
 // ── INVENTORY ──────────────────────────────────
+let inventoryPage = 1;
+const inventoryPageSize = 10;
+let currentInventoryList = [];
+
 function loadInventory() {
+  inventoryPage = 1;
   filterInventory();
 }
 
@@ -81,7 +86,17 @@ function filterInventory() {
     return matchQ && matchD;
   });
 
-  document.getElementById('invBody').innerHTML = books.map(b => `
+  currentInventoryList = books;
+  inventoryPage = 1;
+  renderInventory();
+}
+
+function renderInventory() {
+  const start = (inventoryPage - 1) * inventoryPageSize;
+  const end = start + inventoryPageSize;
+  const paginatedBooks = currentInventoryList.slice(start, end);
+
+  document.getElementById('invBody').innerHTML = paginatedBooks.map(b => `
     <tr id="inv-row-${b.id}">
       <td>
         <div class="inv-title">${b.title}</div>
@@ -103,6 +118,41 @@ function filterInventory() {
       </td>
     </tr>
   `).join('');
+  
+  renderInventoryPagination();
+}
+
+function renderInventoryPagination() {
+  let paginationContainer = document.getElementById('inventoryPaginationControls');
+  if (!paginationContainer) {
+    paginationContainer = document.createElement('div');
+    paginationContainer.id = 'inventoryPaginationControls';
+    paginationContainer.className = 'pagination';
+    paginationContainer.style.cssText = 'display:flex; justify-content:center; gap:15px; margin-top:20px; margin-bottom:20px; align-items:center; width:100%;';
+    const invCard = document.getElementById('invTable').parentNode;
+    invCard.parentNode.insertBefore(paginationContainer, invCard.nextSibling);
+  }
+  
+  const totalPages = Math.ceil(currentInventoryList.length / inventoryPageSize);
+  if (totalPages <= 1) {
+    paginationContainer.innerHTML = '';
+    return;
+  }
+  
+  paginationContainer.innerHTML = `
+    <button class="btn-primary" style="padding:8px 16px; ${inventoryPage === 1 ? 'opacity:0.5;pointer-events:none;' : ''}" onclick="changeInventoryPage(${inventoryPage - 1})">← Prev</button>
+    <span style="font-weight:500;">Page ${inventoryPage} of ${totalPages}</span>
+    <button class="btn-primary" style="padding:8px 16px; ${inventoryPage === totalPages ? 'opacity:0.5;pointer-events:none;' : ''}" onclick="changeInventoryPage(${inventoryPage + 1})">Next →</button>
+  `;
+}
+
+function changeInventoryPage(page) {
+  const totalPages = Math.ceil(currentInventoryList.length / inventoryPageSize);
+  if (page >= 1 && page <= totalPages) {
+    inventoryPage = page;
+    renderInventory();
+    document.getElementById('panel-inventory').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
 }
 
 function adjustCopies(bookId, delta) {
@@ -183,15 +233,30 @@ function submitAddBook() {
 }
 
 // ── RESERVATIONS ──────────────────────────────
+let adminResPage = 1;
+const adminResPageSize = 10;
+let currentAdminResList = [];
+
 function loadAllReservations() {
   const db = getDB();
-  const res = [...db.reservations].reverse();
+  currentAdminResList = [...db.reservations].reverse();
+  adminResPage = 1;
+  renderAdminReservations();
+}
+
+function renderAdminReservations() {
   const cont = document.getElementById('allReservations');
-  if (!res.length) {
+  if (!currentAdminResList.length) {
     cont.innerHTML = '<div class="admin-card"><div class="no-data">No reservations yet.</div></div>';
+    removeAdminResPagination();
     return;
   }
-  cont.innerHTML = res.map(r => `
+
+  const start = (adminResPage - 1) * adminResPageSize;
+  const end = start + adminResPageSize;
+  const paginatedRes = currentAdminResList.slice(start, end);
+
+  cont.innerHTML = paginatedRes.map(r => `
     <div class="res-full-card">
       <div>
         <div class="rfc-title">${r.bookTitle}</div>
@@ -206,6 +271,45 @@ function loadAllReservations() {
       <div>${r.status==='active'?'<span class="badge badge-available">Active</span>':'<span class="badge badge-unavailable">Expired</span>'}</div>
     </div>
   `).join('');
+  
+  renderAdminResPagination();
+}
+
+function renderAdminResPagination() {
+  let paginationContainer = document.getElementById('adminResPaginationControls');
+  if (!paginationContainer) {
+    paginationContainer = document.createElement('div');
+    paginationContainer.id = 'adminResPaginationControls';
+    paginationContainer.className = 'pagination';
+    paginationContainer.style.cssText = 'display:flex; justify-content:center; gap:15px; margin-top:20px; margin-bottom:20px; align-items:center; width:100%;';
+    document.getElementById('allReservations').parentNode.appendChild(paginationContainer);
+  }
+  
+  const totalPages = Math.ceil(currentAdminResList.length / adminResPageSize);
+  if (totalPages <= 1) {
+    paginationContainer.innerHTML = '';
+    return;
+  }
+  
+  paginationContainer.innerHTML = `
+    <button class="btn-primary" style="padding:8px 16px; ${adminResPage === 1 ? 'opacity:0.5;pointer-events:none;' : ''}" onclick="changeAdminResPage(${adminResPage - 1})">← Prev</button>
+    <span style="font-weight:500;">Page ${adminResPage} of ${totalPages}</span>
+    <button class="btn-primary" style="padding:8px 16px; ${adminResPage === totalPages ? 'opacity:0.5;pointer-events:none;' : ''}" onclick="changeAdminResPage(${adminResPage + 1})">Next →</button>
+  `;
+}
+
+function changeAdminResPage(page) {
+  const totalPages = Math.ceil(currentAdminResList.length / adminResPageSize);
+  if (page >= 1 && page <= totalPages) {
+    adminResPage = page;
+    renderAdminReservations();
+    document.getElementById('panel-reservations').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+}
+
+function removeAdminResPagination() {
+  const paginationContainer = document.getElementById('adminResPaginationControls');
+  if (paginationContainer) paginationContainer.innerHTML = '';
 }
 
 function toggleMenu() { document.querySelector('.nav-links').classList.toggle('open'); }

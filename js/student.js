@@ -26,7 +26,7 @@ function clearSession() { localStorage.removeItem(SESSION_KEY); }
 
 function requireStudent() {
   const s = getSession();
-  if (!s) { window.location.href = 'login.html'; return null; }
+  if (!s) { window.location.href = 'index.html'; return null; }
   return s;
 }
 
@@ -34,7 +34,7 @@ function logoutUser() {
   const s = getSession();
   clearSession();
   showToast(`See you, ${s?.name?.split(' ')[0] || 'Student'}! 👋`, 'success');
-  setTimeout(() => { window.location.href = 'login.html'; }, 900);
+  setTimeout(() => { window.location.href = 'index.html'; }, 900);
 }
 
 // ── Sidebar helpers ─────────────────────────────
@@ -171,6 +171,9 @@ function buildDomainGlance() {
 // ════════════════════════════════════════════════
 let allMyRes = [];
 let currentFilter = 'all';
+let myBooksPage = 1;
+const myBooksPageSize = 5;
+let currentMyBooksList = [];
 
 function initMyBooks() {
   const session = requireStudent();
@@ -183,7 +186,8 @@ function initMyBooks() {
     .reverse();
 
   buildResStats(session, db);
-  renderMyBooks(allMyRes);
+  currentMyBooksList = allMyRes;
+  renderMyBooks();
 }
 
 function buildResStats(session, db) {
@@ -206,21 +210,28 @@ function filterRes(status, btn) {
   let list = allMyRes;
   if (status === 'active')  list = allMyRes.filter(r => r.status === 'active');
   if (status === 'expired') list = allMyRes.filter(r => r.status !== 'active');
-  renderMyBooks(list);
+  currentMyBooksList = list;
+  myBooksPage = 1;
+  renderMyBooks();
 }
 
-function renderMyBooks(list) {
+function renderMyBooks() {
   const grid  = document.getElementById('myBooksGrid');
   const empty = document.getElementById('emptyBooks');
 
-  if (!list.length) {
+  if (!currentMyBooksList.length) {
     grid.innerHTML = '';
     empty.style.display = 'block';
+    removeMyBooksPagination();
     return;
   }
   empty.style.display = 'none';
 
-  grid.innerHTML = list.map((r, i) => {
+  const start = (myBooksPage - 1) * myBooksPageSize;
+  const end = start + myBooksPageSize;
+  const paginatedList = currentMyBooksList.slice(start, end);
+
+  grid.innerHTML = paginatedList.map((r, i) => {
     const h      = hoursLeft(r.expiry);
     const active = r.status === 'active';
     const urgent = active && h <= 3;
@@ -250,11 +261,54 @@ function renderMyBooks(list) {
         </div>
       </div>`;
   }).join('');
+  
+  renderMyBooksPagination();
+}
+
+function renderMyBooksPagination() {
+  let paginationContainer = document.getElementById('myBooksPaginationControls');
+  if (!paginationContainer) {
+    paginationContainer = document.createElement('div');
+    paginationContainer.id = 'myBooksPaginationControls';
+    paginationContainer.className = 'pagination';
+    paginationContainer.style.cssText = 'display:flex; justify-content:center; gap:15px; margin-top:30px; align-items:center; width:100%;';
+    document.getElementById('myBooksGrid').parentNode.insertBefore(paginationContainer, document.getElementById('emptyBooks'));
+  }
+  
+  const totalPages = Math.ceil(currentMyBooksList.length / myBooksPageSize);
+  if (totalPages <= 1) {
+    paginationContainer.innerHTML = '';
+    return;
+  }
+  
+  paginationContainer.innerHTML = `
+    <button class="btn-primary" style="padding:8px 16px; ${myBooksPage === 1 ? 'opacity:0.5;pointer-events:none;' : ''}" onclick="changeMyBooksPage(${myBooksPage - 1})">← Prev</button>
+    <span style="font-weight:500;">Page ${myBooksPage} of ${totalPages}</span>
+    <button class="btn-primary" style="padding:8px 16px; ${myBooksPage === totalPages ? 'opacity:0.5;pointer-events:none;' : ''}" onclick="changeMyBooksPage(${myBooksPage + 1})">Next →</button>
+  `;
+}
+
+function changeMyBooksPage(page) {
+  const totalPages = Math.ceil(currentMyBooksList.length / myBooksPageSize);
+  if (page >= 1 && page <= totalPages) {
+    myBooksPage = page;
+    renderMyBooks();
+    window.scrollTo(0, 0);
+  }
+}
+
+function removeMyBooksPagination() {
+  const paginationContainer = document.getElementById('myBooksPaginationControls');
+  if (paginationContainer) paginationContainer.innerHTML = '';
 }
 
 // ════════════════════════════════════════════════
 //  PAGE: FIND BOOKS
 // ════════════════════════════════════════════════
+let findBooksPage = 1;
+const findBooksPageSize = 10;
+let currentFindBooksList = [];
+
 function initFind() {
   const session = requireStudent();
   if (!session) return;
@@ -286,7 +340,9 @@ function applyFindFilters() {
   document.getElementById('findClear').style.display = q ? 'block' : 'none';
   document.getElementById('findCount').textContent = `${results.length} result${results.length!==1?'s':''}`;
 
-  renderFindGrid(results);
+  currentFindBooksList = results;
+  findBooksPage = 1;
+  renderFindGrid();
 }
 
 function clearFind() {
@@ -294,14 +350,23 @@ function clearFind() {
   applyFindFilters();
 }
 
-function renderFindGrid(books) {
+function renderFindGrid() {
   const grid  = document.getElementById('findGrid');
   const empty = document.getElementById('findEmpty');
 
-  if (!books.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
+  if (!currentFindBooksList.length) { 
+    grid.innerHTML = ''; 
+    empty.style.display = 'block'; 
+    removeFindPagination();
+    return; 
+  }
   empty.style.display = 'none';
 
-  grid.innerHTML = books.map((b, i) => `
+  const start = (findBooksPage - 1) * findBooksPageSize;
+  const end = start + findBooksPageSize;
+  const paginatedBooks = currentFindBooksList.slice(start, end);
+
+  grid.innerHTML = paginatedBooks.map((b, i) => `
     <div class="find-book-card" style="animation-delay:${i*0.04}s">
       <div class="fbc-header">
         <div class="fbc-icon">${DOMAIN_ICONS[b.domain]||'📖'}</div>
@@ -326,6 +391,45 @@ function renderFindGrid(books) {
       </div>
     </div>
   `).join('');
+  
+  renderFindPagination();
+}
+
+function renderFindPagination() {
+  let paginationContainer = document.getElementById('findPaginationControls');
+  if (!paginationContainer) {
+    paginationContainer = document.createElement('div');
+    paginationContainer.id = 'findPaginationControls';
+    paginationContainer.className = 'pagination';
+    paginationContainer.style.cssText = 'display:flex; justify-content:center; gap:15px; margin-top:30px; align-items:center; width:100%;';
+    document.getElementById('findGrid').parentNode.insertBefore(paginationContainer, document.getElementById('findEmpty'));
+  }
+  
+  const totalPages = Math.ceil(currentFindBooksList.length / findBooksPageSize);
+  if (totalPages <= 1) {
+    paginationContainer.innerHTML = '';
+    return;
+  }
+  
+  paginationContainer.innerHTML = `
+    <button class="btn-primary" style="padding:8px 16px; ${findBooksPage === 1 ? 'opacity:0.5;pointer-events:none;' : ''}" onclick="changeFindPage(${findBooksPage - 1})">← Prev</button>
+    <span style="font-weight:500;">Page ${findBooksPage} of ${totalPages}</span>
+    <button class="btn-primary" style="padding:8px 16px; ${findBooksPage === totalPages ? 'opacity:0.5;pointer-events:none;' : ''}" onclick="changeFindPage(${findBooksPage + 1})">Next →</button>
+  `;
+}
+
+function changeFindPage(page) {
+  const totalPages = Math.ceil(currentFindBooksList.length / findBooksPageSize);
+  if (page >= 1 && page <= totalPages) {
+    findBooksPage = page;
+    renderFindGrid();
+    window.scrollTo(0, 0);
+  }
+}
+
+function removeFindPagination() {
+  const paginationContainer = document.getElementById('findPaginationControls');
+  if (paginationContainer) paginationContainer.innerHTML = '';
 }
 
 function openReserveModal(bookId) {
@@ -379,7 +483,7 @@ function closeReserveModal() {
 
 function confirmReserve(bookId) {
   const session = getSession();
-  if (!session) { window.location.href = 'login.html'; return; }
+  if (!session) { window.location.href = 'index.html'; return; }
 
   const result = reserveBook(bookId, {
     name:  session.name,

@@ -4,15 +4,16 @@
 
 /* ── SHELL LAYOUT ── */
 .student-shell {
-  display: grid;
-  grid-template-columns: 260px 1fr;
+  display: block;
   min-height: 100vh;
   background: var(--bg);
 }
 
 /* ── SIDEBAR ── */
 .student-sidebar {
-  background: var(--bg2);
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
@@ -135,8 +136,9 @@
 .student-topbar {
   position: sticky;
   top: 0; z-index: 100;
-  background: rgba(10,12,16,0.9);
+  background: rgba(245, 241, 232, 0.85);
   backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
   height: 60px;
   display: flex;
@@ -179,8 +181,11 @@
 
 /* ── WELCOME BANNER ── */
 .welcome-banner {
-  background: linear-gradient(135deg, var(--surface) 0%, rgba(201,168,76,0.06) 100%);
-  border: 1px solid rgba(201,168,76,0.2);
+  background: linear-gradient(135deg, var(--surface) 0%, rgba(42,92,130,0.06) 100%);
+  border: 1px solid rgba(42,92,130,0.2);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: var(--shadow);
   border-radius: 18px;
   padding: 36px 40px;
   display: flex;
@@ -220,6 +225,8 @@
 }
 .qs-card {
   background: var(--surface);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 20px 22px;
@@ -252,6 +259,9 @@
 }
 .dash-card {
   background: var(--surface);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: var(--shadow);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 24px;
@@ -372,6 +382,9 @@
 }
 .rs-card {
   background: var(--surface);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: var(--shadow);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 20px;
@@ -400,6 +413,9 @@
 /* RESERVATION CARD */
 .res-book-card {
   background: var(--surface);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: var(--shadow);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 24px;
@@ -438,6 +454,9 @@
 /* ── FIND BOOKS PAGE ── */
 .find-search-wrap {
   background: var(--surface);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: var(--shadow);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 20px;
@@ -487,6 +506,9 @@
 }
 .find-book-card {
   background: var(--surface);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: var(--shadow);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 22px;
@@ -539,7 +561,9 @@
 .modal-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 20px; }
 .modal-overlay.open { display: flex; }
 .student-modal {
-  background: var(--bg2);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
   border: 1px solid var(--border2);
   border-radius: 20px;
   max-width: 500px; width: 100%;
@@ -586,8 +610,11 @@
 
 /* ── ACCOUNT PAGE ── */
 .acc-hero {
-  background: linear-gradient(135deg, var(--surface) 0%, rgba(201,168,76,0.05) 100%);
-  border: 1px solid rgba(201,168,76,0.2);
+  background: linear-gradient(135deg, var(--surface) 0%, rgba(42,92,130,0.05) 100%);
+  border: 1px solid rgba(42,92,130,0.2);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: var(--shadow);
   border-radius: 18px;
   padding: 36px 40px;
   display: flex; align-items: center; gap: 28px;
@@ -646,6 +673,9 @@
 }
 .acc-card {
   background: var(--surface);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: var(--shadow);
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 26px;
@@ -695,11 +725,13 @@
 
 /* STUDENT ID CARD */
 .student-id-card {
-  background: linear-gradient(145deg, #12181f 0%, #0e141b 100%);
-  border: 1px solid rgba(201,168,76,0.35);
+  background: linear-gradient(145deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.5) 100%);
+  border: 1px solid rgba(42,92,130,0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-radius: 18px;
   padding: 28px 24px;
-  box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.1);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1), 0 0 0 1px rgba(42,92,130,0.1);
   position: relative; overflow: hidden;
 }
 .student-id-card::before {
